@@ -53,8 +53,8 @@ const wheelPalette = [
 ];
 
 const chaosWords = ["NOOOO", "PLEASE", "petty", "tetris again?", "dramatic", "shoplifter?"];
-const puzzleImage = "WhatsApp Image 2026-04-05 at 5.44.59 AM (1).jpeg";
-const puzzleImageUrl = encodeURI(puzzleImage);
+const puzzleImage = "assets/puzzle-photo.jpeg";
+const puzzleImageUrl = puzzleImage;
 
 const typedText = document.getElementById("typed-text");
 const typedSubtext = document.getElementById("typed-subtext");
@@ -132,12 +132,17 @@ function renderPuzzle() {
     const tile = document.createElement("button");
     tile.className = "puzzle-tile";
     tile.setAttribute("aria-label", `Puzzle tile ${boardIndex + 1}`);
-    tile.style.backgroundImage = `url("${puzzleImageUrl}")`;
     const x = tileIndex % 3;
     const y = Math.floor(tileIndex / 3);
-    tile.style.backgroundPosition = `${x * 50}% ${y * 50}%`;
+    const tileImage = document.createElement("img");
+    tileImage.className = "puzzle-tile-image";
+    tileImage.src = puzzleImageUrl;
+    tileImage.alt = "";
+    tileImage.draggable = false;
+    tileImage.style.transform = `translate(-${x * 33.3333}%, -${y * 33.3333}%)`;
     if (selectedPuzzleIndex === boardIndex) tile.classList.add("selected");
     tile.addEventListener("click", () => handlePuzzleClick(boardIndex));
+    tile.appendChild(tileImage);
     puzzleBoard.appendChild(tile);
   });
 }
